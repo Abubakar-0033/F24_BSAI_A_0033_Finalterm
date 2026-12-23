@@ -1,0 +1,142 @@
+Instructions*: Create one project folder named with your Student ID (e.g., F24_BSAI_A_0001_Finalterm).
+Use Python and Django inside a virtual environment named .venv. Name the project helpdesk_project and the
+app tickets. Use the generic class-based views taught in class. Bootstrap 5 is allowed. No other third-party
+package is needed. Use Git inside the project folder. Zip the final project folder without the .venv folder and
+submit it.
+CampusFix: The IT office of a university receives complaints about broken projectors, slow Wi-Fi and faulty
+lab PCs by phone and chat messages, and many of them get lost. The office wants a small web app named
+CampusFix where staff and students log in, report a problem as a “ticket”, see all tickets, and edit only the
+tickets they reported. Each ticket belongs to a category (for example Network, Hardware or Software) and has
+a priority. Build CampusFix with Django by completing the tasks below in order.
+Task # 01 [6 Marks | CLO4]
+• Create the virtual env, install Django, create the project and the app, and add the app to INSTALLED_APPS.
+• In models.py create two models. Category: name (text, max 100 char). Ticket: title (max 200), description
+(long text), priority (choices: Low, Medium, High; default Medium), created_at (set automatically on
+creation), category (ForeignKey to Category; a category that has tickets must not be deletable), and reporter
+(ForeignKey to the user model; deleting a user deletes their tickets). Add a readable __str__ to both models
+and a get_absolute_url() to Ticket that uses the named URL ticket_detail with the ticket’s pk.
+• Run makemigrations and migrate, and create a superuser. Register both models in the admin. The Ticket
+list in the admin must show title, priority, category, reporter and created date. Using the admin, add two
+categories, three tickets and two normal users (staff1, student1).
+• In the Django shell, write two ORM queries: all tickets with high priority, and the number of tickets in one
+category. Save both statements in a file queries.txt.
+
+Page 1 of 2
+
+Task # 02 [7 Marks | CLO2, CLO4]
+• Create a project-level templates folder and tell Django about it. Create base.html with the viewport meta
+tag, Bootstrap, and a navbar with the brand “CampusFix” linked to the ticket list using a named URL.
+• Build the ticket list page at the home URL (/) using the generic ListView. Show the newest ticket first. In
+ticket_list.html, show each ticket with: the title as a link to its detail page, priority, category name, reporter’s
+username and the created date in the format 20 Dec 2026. Show “No tickets yet.” when there are no tickets.
+• Build the ticket detail page at tickets/<int:pk>/ using the generic DetailView. Show all ticket fields and a
+link back to the list. Give every URL a name and include the app URLs from the project urls.py.
+Task # 03 [12 Marks | CLO4, CLO5]
+• In forms.py create TicketForm with the fields title, description, priority and category. Add a custom
+validation method so that a title shorter than 5 characters is rejected with a clear message. Create the page
+tickets/new/ using CreateView; the reporter must be set automatically to the logged-in user. The template
+must contain {% csrf_token %} and a Save button. Add a “+ New Ticket” link to the navbar.
+• Use Django’s built-in login & logout at accounts/. Create registration/login.html & set the login & logout
+redirect settings. The navbar must show the username & a Log out button when the user is logged in.
+• Make all ticket pages open only to logged-in users. Create the edit page tickets/<int:pk>/edit/ using
+UpdateView with TicketForm. Only the ticket’s reporter may open it; any other logged-in user must get a
+403 error. Show the Edit link on the detail page only to the reporter.
+Task # 04 [5 Marks | CLO5]
+• Run git init, create a .gitignore (ignore .venv/, __pycache__/ and db.sqlite3), create requirements.txt with
+pip freeze, and make at least three commits one after each task with clear commit messages.
+• Code organization and naming: clean indentation, meaningful names, templates kept in the project templates
+folder, and no unused or commented-out code.
+Grading Rubric:
+Category Excellent Satisfactory Needs Improvement Marks
+Obtained
+
+Task 1:
+Models &
+Admin
+
+(5–6) Both models complete
+with correct fields,
+relationships and methods;
+migrations applied; admin list
+set; both ORM queries correct.
+
+(3–4) Models mostly
+correct; small gaps in
+fields, relationships or
+admin; one query
+missing or wrong.
+
+(0–2) Missing or
+broken models,
+migrations not applied,
+no admin or queries.
+/6
+
+Task 2:
+Views, URLs
+& Templates
+
+(6–7) Bootstrap base template,
+working list and detail pages,
+newest first, named URLs,
+correct fields and date format.
+
+(4–5) Pages work but
+some requirements are
+missing (ordering,
+empty message, named
+URLs, link back).
+
+(0–3) Pages do not
+load, templates not
+
+configured, or hard-
+coded links with little
+
+Bootstrap.
+
+/7
+
+Task 3:
+Forms, Login
+& Access
+Control
+
+(10–12) Validated form with
+automatic reporter, working
+login/logout, login required,
+reporter-only edit with 403.
+
+(6–9) Most features
+work; some are missing
+(validation, redirects,
+403 rule).
+
+(0–5) Form, login or
+access rules mostly
+missing or not
+working.
+
+/12
+
+Task 4: Code
+Quality &
+Version
+Control
+
+(4–5) Correct .gitignore and
+requirements.txt, three or more
+clear commits, clean organized
+code, helpful comments.
+
+(2–3) Git partly done or
+few commits; readable
+code with inconsistent
+naming or comments.
+
+(0–1) No Git use,
+messy or unclear code,
+almost no comments.
+/5
+Total /30
+ya mari lab ha to ya sari alin one prompt do jo ya sab kam isi intructions ka according paper ma ha wo sara kam kr da or bad ma bata bhi da ka kasa usa test krna ha.....now give me aprommpt  for gemini
